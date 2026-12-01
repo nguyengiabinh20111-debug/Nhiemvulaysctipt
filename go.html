@@ -4,79 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <base target="_blank">
-    <title>ATRAS | GIABÌNH 🐬</title>
+    <title>Miyano🐬</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
         body{background:#f9f6ed;min-height:100vh;padding:20px;padding-top:70px}
         .container{max-width:420px;margin:0 auto}
-
-        /* NÚT MENU 3 GẠCH */
-        .menu-toggle{
-            position:fixed;top:15px;left:15px;z-index:100;
-            width:45px;height:45px;border-radius:12px;background:#fff;
-            border:none;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;
-            box-shadow:0 2px 10px rgba(0,0,0,0.1);
-        }
+        .menu-toggle{position:fixed;top:15px;left:15px;z-index:100;width:45px;height:45px;border-radius:12px;background:#fff;border:none;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
         .menu-toggle:active{transform:scale(0.95)}
-
-        /* MENU BÊN TRÁI */
-        .menu-overlay{
-            position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:150;display:none;
-        }
+        .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:150;display:none}
         .menu-overlay.show{display:block}
-
-        .side-menu{
-            position:fixed;top:0;left:0;width:300px;height:100%;background:#fff;z-index:200;
-            box-shadow:2px 0 20px rgba(0,0,0,0.1);padding:70px 25px 30px;
-            transform:translateX(-100%);transition:transform 0.3s ease;
-        }
+        .side-menu{position:fixed;top:0;left:0;width:300px;height:100%;background:#fff;z-index:200;box-shadow:2px 0 20px rgba(0,0,0,0.1);padding:70px 25px 30px;transform:translateX(-100%);transition:transform 0.3s ease}
         .side-menu.open{transform:translateX(0)}
-
-        .side-menu .close-btn{
-            position:absolute;top:20px;right:20px;background:none;border:none;
-            font-size:22px;cursor:pointer;color:#888;
-        }
+        .side-menu .close-btn{position:absolute;top:20px;right:20px;background:none;border:none;font-size:22px;cursor:pointer;color:#888}
         .side-menu h3{font-size:18px;color:#333;margin-bottom:20px}
-        .side-menu input{
-            width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;
-            font-size:15px;margin-bottom:15px;
-        }
-        .side-menu button{
-            width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;cursor:pointer;
-            font-weight:bold;margin:6px 0
-        }
+        .side-menu input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:15px}
+        .side-menu button{width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;cursor:pointer;font-weight:bold;margin:6px 0}
         .btn-direct{background:#22c55e;color:#fff}
         .btn-auto{background:#5865f2;color:#fff}
         .btn-logs{background:#f59e0b;color:#fff}
         .support-box{margin-top:20px;padding-top:15px;border-top:1px solid #eee}
         .support-box h4{font-size:15px;color:#555;margin-bottom:10px}
         .support-box p{font-size:13px;color:#666;line-height:1.8}
-
-        /* === AVATAR CHÍNH GIỮA === */
         .avatar-box{text-align:center;margin-bottom:25px}
-        .avatar-circle{
-            width:140px;height:140px;border-radius:50%;
-            background:linear-gradient(135deg,#ffd700,#ff9500);
-            padding:4px;display:inline-block;
-            box-shadow:0 0 20px rgba(255,215,0,0.25);
-        }
-        .avatar-img{
-            width:100%;height:100%;border-radius:50%;
-            object-fit:cover;border:4px solid #fff;
-        }
-        .brand-name{
-            text-align:center;color:#b8860b;
-            font-size:24px;font-weight:bold;
-            margin-top:12px;
-        }
-        .brand-name span{color:#5865f2}
-
-        /* NỘI DUNG CHÍNH */
+        .avatar-circle{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff9500);padding:4px;display:inline-block;box-shadow:0 0 20px rgba(255,215,0,0.25)}
+        .avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #fff}
+        .brand-name{text-align:center;color:#b8860b;font-size:24px;font-weight:bold;margin-top:12px}
         .card{background:#fff;border-radius:16px;padding:25px;box-shadow:0 2px 12px rgba(0,0,0,0.05);border:1px solid #f0e9d2}
         .title{text-align:center;margin-bottom:25px}
         .title h2{font-size:20px;color:#b8860b;margin-bottom:8px}
         .title p{color:#888;font-size:14px}
-
         .task-btn{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;margin:10px 0;border-radius:12px;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;border:none;width:100%;text-align:left;transition:0.2s}
         .task-btn.discord{background:linear-gradient(90deg,#7289da,#677bc4)}
         .task-btn.youtube{background:linear-gradient(90deg,#ff0000,#cc0000)}
@@ -86,140 +42,77 @@
         .task-btn.locked{opacity:0.6;cursor:not-allowed;transform:none}
         .timer{font-size:13px;opacity:0.9;margin-left:8px}
         .done-mark{color:#90ee90;font-weight:bold;margin-left:8px}
-
         .video-box{margin:15px 0;display:none;border-radius:12px;overflow:hidden;background:#000}
         .video-box.show{display:block}
         .video-box iframe{width:100%;aspect-ratio:16/9;border:none}
-
         .progress-area{margin:25px 0;text-align:center}
         .progress-text{font-size:15px;color:#666;margin-bottom:10px}
         .progress-bar{height:10px;background:#f0f0f0;border-radius:5px;overflow:hidden;margin:0 20px}
         .progress-fill{height:100%;background:linear-gradient(90deg,#ffc107,#ff9800);width:0%;transition:0.4s ease;border-radius:5px}
-
         .unlock-btn{width:100%;padding:16px;background:#ddd;color:#888;font-weight:bold;border:none;border-radius:12px;font-size:16px;cursor:not-allowed;margin-top:10px;transition:0.2s}
         .unlock-btn.ready{background:linear-gradient(90deg,#ffc107,#ff9800);color:#222;cursor:pointer;box-shadow:0 3px 10px rgba(255,193,7,0.3)}
         .unlock-btn.ready:hover{transform:translateY(-2px)}
         .unlock-btn:active{transform:scale(0.98)}
-
         .premium-info{margin-top:25px;padding:22px;background:linear-gradient(135deg,#fff9e6,#fff8f0);border-radius:16px;border:2px solid #ffc107}
         .premium-info h3{color:#b8860b;font-size:18px;margin-bottom:15px;text-align:center}
         .premium-info p{font-size:14px;line-height:1.8;color:#555;margin:5px 0}
-        .premium-benefits{margin:15px 0}
-        
-        .go-premium-btn{
-            display:block;
-            width:100%;
-            padding:16px;
-            background:linear-gradient(90deg, #9c27b0, #6a1b9a);
-            color:#fff;
-            font-weight:bold;
-            font-size:17px;
-            border:none;
-            border-radius:14px;
-            cursor:pointer;
-            text-decoration:none;
-            text-align:center;
-            transition:0.3s;
-            box-shadow:0 4px 12px rgba(156,39,176,0.25);
-            margin-top:15px;
-        }
-        .go-premium-btn:hover{
-            transform:translateY(-2px);
-            box-shadow:0 6px 20px rgba(156,39,176,0.35);
-        }
+        .go-premium-btn{display:block;width:100%;padding:16px;background:linear-gradient(90deg,#9c27b0,#6a1b9a);color:#fff;font-weight:bold;font-size:17px;border:none;border-radius:14px;cursor:pointer;text-decoration:none;text-align:center;transition:0.3s;box-shadow:0 4px 12px rgba(156,39,176,0.25);margin-top:15px}
+        .go-premium-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(156,39,176,0.35)}
+        .robux-shop-btn{display:block;width:100%;padding:16px;background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;font-weight:bold;font-size:17px;border:none;border-radius:14px;cursor:pointer;text-decoration:none;text-align:center;transition:0.3s;box-shadow:0 4px 12px rgba(34,197,94,0.25);margin-top:12px;margin-bottom:0}
+        .robux-shop-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(34,197,94,0.35)}
         .contact-premium{margin-top:18px;padding-top:15px;border-top:1px dashed #e0c888}
         .contact-premium p{font-size:13px;color:#555;line-height:1.7;margin:3px 0}
         .contact-premium .note{font-size:12px;color:#999;margin-top:5px}
     </style>
 </head>
 <body>
-
-    <!-- NÚT MENU 3 GẠCH -->
     <button class="menu-toggle" onclick="openMenu()">☰</button>
-
-    <!-- NỀN ĐEN MỞ MENU -->
     <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
-
-    <!-- MENU BÊN TRÁI -->
     <div class="side-menu" id="sideMenu">
         <button class="close-btn" onclick="closeMenu()">✕</button>
         <h3>🔐 Truy cập quản lý</h3>
         <input type="password" id="adminPassword" placeholder="Nhập mật khẩu">
-        
         <button class="btn-direct" onclick="vaoThang()">⚡ Vào thẳng lấy script</button>
         <button class="btn-auto" onclick="hoanThanhTuDong()">✅ Tự hoàn thành nhiệm vụ</button>
         <button class="btn-logs" onclick="window.open('logs.html','_blank')">📋 Nhật ký thanh toán</button>
-
         <div class="support-box">
             <h4>📞 Liên hệ hỗ trợ</h4>
-            <p>
-                💬 Discord: @dobinhl12<br>
-                📱 SĐT: 0383292439<br>
-                ⏰ Phản hồi: 8:00 - 22:00
-            </p>
+            <p>💬 Discord: @dobinhl12<br>📱 SĐT: 0383292439<br>⏰ Phản hồi: 8:00 - 22:00</p>
         </div>
     </div>
-
     <div class="container">
-        <!-- === AVATAR + TÊN TRANG === -->
         <div class="avatar-box">
-            <div class="avatar-circle">
-                <img src="avatar.png" alt="ATRAS | GIABÌNH" class="avatar-img">
-            </div>
-            <div class="brand-name">ATRAS | GIABÌNH <span>🐬</span></div>
+            <div class="avatar-circle"><img src="avatar.png" alt="Miyano🐬" class="avatar-img"></div>
+            <div class="brand-name">Miyano🐬</div>
         </div>
-
         <div class="card">
             <div class="title">
                 <h2 id="scriptNameDisplay">📜 Script</h2>
                 <p>Hoàn thành 4 nhiệm vụ bên dưới để nhận script</p>
             </div>
-
             <button class="task-btn discord" id="btn1" onclick="openAndCount('discord', 1, 20)">
-                <span>💬 Tham gia Discord Server</span>
-                <span id="t1-status" class="timer">Bắt đầu</span>
+                <span>💬 Tham gia Discord Server</span><span id="t1-status" class="timer">Bắt đầu</span>
             </button>
-
             <button class="task-btn youtube" id="btn2" onclick="openAndCount('youtube', 2, 30)">
-                <span>▶ Đăng ký Kênh YouTube</span>
-                <span id="t2-status" class="timer">Bắt đầu</span>
+                <span>▶ Đăng ký Kênh YouTube</span><span id="t2-status" class="timer">Bắt đầu</span>
             </button>
-
             <button class="task-btn tiktok" id="btn3" onclick="openAndCount('tiktok', 3, 30)">
-                <span>🎵 Theo dõi TikTok</span>
-                <span id="t3-status" class="timer">Bắt đầu</span>
+                <span>🎵 Theo dõi TikTok</span><span id="t3-status" class="timer">Bắt đầu</span>
             </button>
-
-            <button class="task-btn video" id="btn4" onclick="startTask(4, 120)">
-                <span>📺 Xem video 2 phút</span>
-                <span id="t4-status" class="timer">Bắt đầu</span>
+            <button class="task-btn video" id="btn4" onclick="startTask(4, 60)">
+                <span>📺 Xem video 1 phút</span><span id="t4-status" class="timer">Bắt đầu</span>
             </button>
-
             <div class="video-box" id="videoContainer">
-                <iframe 
-                    src="https://www.youtube.com/embed/yoZy2E17-50" 
-                    title="Video" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
+                <iframe src="https://www.youtube.com/embed/yoZy2E17-50" title="Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-
             <div class="progress-area">
                 <p class="progress-text" id="progressText">Tiến trình: 0/4</p>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
             </div>
-
-            <button class="unlock-btn" id="unlockBtn" onclick="nhanScript()">
-                🔒 Hoàn thành để nhận script
-            </button>
+            <button class="unlock-btn" id="unlockBtn" onclick="nhanScript()">🔒 Hoàn thành để nhận script</button>
         </div>
-
-        <!-- THÔNG TIN PREMIUM -->
         <div class="premium-info">
             <h3>💎 TẠI SAO NÊN CHỌN PREMIUM?</h3>
-            
             <div class="premium-benefits">
                 <p>✅ Nhận script ngay — không cần làm nhiệm vụ</p>
                 <p>✅ Truy cập tất cả script mới nhất, không giới hạn</p>
@@ -227,165 +120,31 @@
                 <p>✅ Role đặc biệt trên Discord Server</p>
                 <p>✅ Hỗ trợ ưu tiên nhanh nhất</p>
             </div>
-
-            <a href="bang-gia-premium.html" class="go-premium-btn">👑 Xem Bảng Giá & Thanh Toán</a>
-            
+            <a href="bang-gia-premium.html" class="go-premium-btn">👑 Mua Premium</a>
+            <a href="https://nguyengiabinh20111-debug.github.io/Ma-qr/" class="robux-shop-btn">🛒 Shop Robux</a>
             <div class="contact-premium">
-                <p><strong>📞 Liên hệ hỗ trợ Premium:</strong></p>
+                <p><strong>📞 Liên hệ hỗ trợ:</strong></p>
                 <p>💬 Discord: @dobinhl12</p>
                 <p>📱 SĐT: 0383292439</p>
                 <p class="note">⏰ Phản hồi: 8:00 - 22:00</p>
             </div>
         </div>
     </div>
-
 <script>
 const ADMIN_PASS = "1022011";
-const done = [false, false, false, false];
-let scriptName = "Script";
-let scriptLink = "";
-let directScriptHtml = "";
-let daNhan = false;
-
-const links = {
-    discord: "https://discord.gg/uqhEpzXy9q",
-    youtube: "https://youtube.com/@binngamingg?si=DiC2PvPzceaba-yY",
-    tiktok: "https://www.tiktok.com/@binn_255?_r=1&_t=ZS-9ADQ7wxj553"
-};
-
-// === MENU ===
-function openMenu(){
-    document.getElementById('sideMenu').classList.add('open');
-    document.getElementById('menuOverlay').classList.add('show');
-}
-function closeMenu(){
-    document.getElementById('sideMenu').classList.remove('open');
-    document.getElementById('menuOverlay').classList.remove('show');
-}
-
-// === NÚT VÀO THẲNG ===
-function vaoThang(){
-    const mk = document.getElementById('adminPassword').value;
-    if(mk !== ADMIN_PASS){
-        alert("❌ Sai mật khẩu!");
-        return;
-    }
-    closeMenu();
-    moDenScript();
-}
-
-// === TỰ HOÀN THÀNH NHIỆM VỤ ===
-function hoanThanhTuDong(){
-    const mk = document.getElementById('adminPassword').value;
-    if(mk !== ADMIN_PASS){
-        alert("❌ Sai mật khẩu!");
-        return;
-    }
-    closeMenu();
-
-    for(let i=0; i<4; i++) done[i] = true;
-    
-    for(let i=1; i<=4; i++){
-        document.getElementById(`btn${i}`).classList.add('locked');
-        document.getElementById(`btn${i}`).disabled = true;
-        document.getElementById(`t${i}-status`).innerHTML = '<span class="done-mark">✅ Xong</span>';
-    }
-    document.getElementById('videoContainer').classList.add('show');
-    
-    updateProgress();
-    
-    alert("✅ Đã hoàn thành tất cả nhiệm vụ!\nBây giờ bấm nút vàng để nhận script nhé 😉");
-}
-
-// === MỞ SCRIPT ===
-function moDenScript(){
-    if(scriptLink){
-        window.open(scriptLink, '_blank', 'noopener,noreferrer');
-        setTimeout(() => { window.location.href = scriptLink; }, 150);
-    } else if(directScriptHtml){
-        window.open(directScriptHtml, '_blank', 'noopener,noreferrer');
-        setTimeout(() => { window.location.href = directScriptHtml; }, 150);
-    } else {
-        alert("⚠️ Chưa có script! Tạo lại từ trang index.html");
-    }
-}
-
-window.onload = function(){
-    const p = new URLSearchParams(window.location.search);
-    scriptName = p.get("name") || "Script";
-    scriptLink = p.get("link") || "";
-    
-    if(!scriptLink && p.get("s")){
-        try {
-            const decoded = decodeURIComponent(escape(atob(p.get("s"))));
-            directScriptHtml = "data:text/html;charset=utf-8," + encodeURIComponent(
-                `<html><body style="background:#f9f6ed;color:#333;padding:20px;white-space:pre-wrap;font-family:monospace;font-size:13px">` +
-                `<h3 style="color:#b8860b;margin:0 0 15px 0">📜 ${scriptName}</h3><br>` +
-                decoded.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') +
-                `</body></html>`
-            );
-        } catch(e) {}
-    }
-    
-    document.getElementById('scriptNameDisplay').innerText = "📜 " + scriptName;
-};
-
-function openAndCount(type, num, seconds){
-    if(done[num-1]) return;
-    window.open(links[type], '_blank', 'noopener,noreferrer');
-    startTask(num, seconds);
-}
-
-function startTask(num, seconds){
-    if(done[num-1]) return;
-    if(num === 4) document.getElementById('videoContainer').classList.add('show');
-    
-    document.getElementById(`btn${num}`).classList.add('locked');
-    document.getElementById(`btn${num}`).disabled = true;
-
-    let t = seconds;
-    let interval = setInterval(()=>{
-        t--;
-        let text = (t > 60) ? `${Math.floor(t/60)}p ${t%60}s` : `${t}s`;
-        document.getElementById(`t${num}-status`).innerText = text;
-        if(t <= 0){
-            clearInterval(interval);
-            done[num-1] = true;
-            document.getElementById(`t${num}-status`).innerHTML = '<span class="done-mark">✅ Xong</span>';
-            updateProgress();
-        }
-    }, 1000);
-}
-
-function updateProgress(){
-    const count = done.filter(x=>x).length;
-    document.getElementById('progressText').innerText = `Tiến trình: ${count}/4`;
-    document.getElementById('progressFill').style.width = `${(count/4)*100}%`;
-
-    if(count === 4 && (scriptLink || directScriptHtml)){
-        const btn = document.getElementById('unlockBtn');
-        btn.classList.add('ready');
-        btn.innerText = `🔓 NHẬN ${scriptName.toUpperCase()} NGAY`;
-    }
-}
-
-function nhanScript(){
-    if(!scriptLink && !directScriptHtml){
-        alert("⚠️ Chưa có script! Tạo lại từ trang index.html");
-        return;
-    }
-    if(done.filter(x=>x).length < 4){
-        alert("⚠️ Chưa hoàn thành đủ 4 nhiệm vụ!");
-        return;
-    }
-    if(daNhan){
-        moDenScript();
-        return;
-    }
-    
-    daNhan = true;
-    moDenScript();
-}
+const done = [false,false,false,false];
+let scriptName = "Script", scriptLink = "", directScriptHtml = "", daNhan = false;
+const links = {discord:"https://discord.gg/uqhEpzXy9q", youtube:"https://youtube.com/@binngamingg?si=DiC2PvPzceaba-yY", tiktok:"https://www.tiktok.com/@binn_255?_r=1&_t=ZS-9ADQ7wxj553"};
+function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('show');}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('show');}
+function vaoThang(){const mk=document.getElementById('adminPassword').value;if(mk!==ADMIN_PASS){alert("❌ Sai mật khẩu!");return;}closeMenu();moDenScript();}
+function hoanThanhTuDong(){const mk=document.getElementById('adminPassword').value;if(mk!==ADMIN_PASS){alert("❌ Sai mật khẩu!");return;}closeMenu();for(let i=0;i<4;i++)done[i]=true;for(let i=1;i<=4;i++){document.getElementById(`btn${i}`).classList.add('locked');document.getElementById(`btn${i}`).disabled=true;document.getElementById(`t${i}-status`).innerHTML='<span class="done-mark">✅ Xong</span>';}document.getElementById('videoContainer').classList.add('show');updateProgress();alert("✅ Đã hoàn thành tất cả nhiệm vụ!\nBây giờ bấm nút vàng để nhận script nhé 😉");}
+function moDenScript(){if(scriptLink){window.open(scriptLink,'_blank','noopener,noreferrer');setTimeout(()=>{window.location.href=scriptLink;},150);}else if(directScriptHtml){window.open(directScriptHtml,'_blank','noopener,noreferrer');setTimeout(()=>{window.location.href=directScriptHtml;},150);}else{alert("⚠️ Chưa có script! Tạo lại từ trang index.html");}}
+window.onload=function(){const p=new URLSearchParams(window.location.search);scriptName=p.get("name")||"Script";scriptLink=p.get("link")||"";if(!scriptLink&&p.get("s")){try{const decoded=decodeURIComponent(escape(atob(p.get("s"))));directScriptHtml="data:text/html;charset=utf-8,"+encodeURIComponent(`<html><body style="background:#f9f6ed;color:#333;padding:20px;white-space:pre-wrap;font-family:monospace;font-size:13px"><h3 style="color:#b8860b;margin:0 0 15px 0">📜 ${scriptName}</h3><br>`+decoded.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+`</body></html>`);}catch(e){}}document.getElementById('scriptNameDisplay').innerText="📜 "+scriptName;};
+function openAndCount(type,num,seconds){if(done[num-1])return;window.open(links[type],'_blank','noopener,noreferrer');startTask(num,seconds);}
+function startTask(num,seconds){if(done[num-1])return;if(num===4)document.getElementById('videoContainer').classList.add('show');document.getElementById(`btn${num}`).classList.add('locked');document.getElementById(`btn${num}`).disabled=true;let t=seconds;let interval=setInterval(()=>{t--;let text=(t>60)?`${Math.floor(t/60)}p ${t%60}s`:`${t}s`;document.getElementById(`t${num}-status`).innerText=text;if(t<=0){clearInterval(interval);done[num-1]=true;document.getElementById(`t${num}-status`).innerHTML='<span class="done-mark">✅ Xong</span>';updateProgress();}},1000);}
+function updateProgress(){const count=done.filter(x=>x).length;document.getElementById('progressText').innerText=`Tiến trình: ${count}/4`;document.getElementById('progressFill').style.width=`${(count/4)*100}%`;if(count===4&&(scriptLink||directScriptHtml)){const btn=document.getElementById('unlockBtn');btn.classList.add('ready');btn.innerText=`🔓 NHẬN ${scriptName.toUpperCase()} NGAY`;}}
+function nhanScript(){if(!scriptLink&&!directScriptHtml){alert("⚠️ Chưa có script! Tạo lại từ trang index.html");return;}if(done.filter(x=>x).length<4){alert("⚠️ Chưa hoàn thành đủ 4 nhiệm vụ!");return;}if(daNhan){moDenScript();return;}daNhan=true;moDenScript();}
 </script>
 </body>
 </html>
