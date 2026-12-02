@@ -109,6 +109,7 @@
 <script>
 const params = new URLSearchParams(window.location.search);
 const goi = params.get('goi');
+const type = params.get('type');
 const tieuDe = document.getElementById('pageTitle');
 const badge = document.getElementById('goiBadge');
 const giaText = document.getElementById('giaText');
@@ -160,11 +161,20 @@ if(goi === 'ck-volien'){
     matheGroup.classList.remove('hidden');
     document.getElementById('seri').required = true;
     document.getElementById('mathe').required = true;
-    tieuDe.innerHTML = '💳 Thanh Toán Bằng Thẻ Viettel';
-    badge.className = 'goi-badge goi-card';
-    badge.innerHTML = '📞 Thanh toán bằng Thẻ Viettel';
-    giaText.innerHTML = '💵 Tỷ lệ: 20.000đ = 32 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
-    noteText.innerHTML = 'Kiểm tra kỹ số Seri và Mã thẻ trước khi gửi. Thẻ sai thông tin sẽ không được xử lý. Tài khoản Roblox phải xác minh độ tuổi trên 16+.';
+    
+    if(type === '120h'){
+        tieuDe.innerHTML = '💳 Thanh Toán Bằng Thẻ Viettel';
+        badge.className = 'goi-badge goi-card';
+        badge.innerHTML = '⏳ Thẻ Viettel — 120h';
+        giaText.innerHTML = '💵 Tỷ lệ: 20.000đ = 32 Robux<br>👤 Admin sẽ duyệt đơn trong khoảng 5 ngày';
+        noteText.innerHTML = 'Kiểm tra kỹ số Seri và Mã thẻ trước khi gửi. Thẻ sai thông tin sẽ không được xử lý. Số Robux chưa bao gồm thuế nền tảng 30% sẽ được trừ khi giao dịch thành công. Tài khoản Roblox phải xác minh độ tuổi trên 16+.';
+    }else{
+        tieuDe.innerHTML = '💳 Thanh Toán Bằng Thẻ Viettel';
+        badge.className = 'goi-badge goi-card';
+        badge.innerHTML = '⚡ Thẻ Viettel — Vô Liền';
+        giaText.innerHTML = '💵 Tỷ lệ: 20.000đ = 32 Robux<br>👤 Admin sẽ duyệt đơn sớm nhất';
+        noteText.innerHTML = 'Kiểm tra kỹ số Seri và Mã thẻ trước khi gửi. Thẻ sai thông tin sẽ không được xử lý. Tài khoản Roblox phải xác minh độ tuổi trên 16+.';
+    }
 }else{
     tieuDe.innerHTML = '💳 Thanh Toán';
     badge.style.display = 'none';
@@ -175,7 +185,9 @@ usernameInput.addEventListener('input', function(){
     let loaiGoiText = '';
     if(goi === 'ck-volien') loaiGoiText = 'VOLIEN - CK';
     else if(goi === 'ck-120h') loaiGoiText = '120h - CK';
-    else if(goi === 'card') loaiGoiText = 'THẺ VIETTEL';
+    else if(goi === 'card'){
+        loaiGoiText = type === '120h' ? 'THẺ VIETTEL - 120h' : 'THẺ VIETTEL - VOLIEN';
+    }
     noidungInput.value = 'Mua Robux ' + loaiGoiText + ' - ' + this.value;
 });
 </script>
