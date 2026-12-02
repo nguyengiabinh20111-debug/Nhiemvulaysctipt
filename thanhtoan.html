@@ -32,7 +32,7 @@
         .gia-box p{font-size:14px;color:#856404;line-height:1.6;margin:0}
         .note-box{background:#fef2f2;border-left:4px solid #ef4444;padding:12px;border-radius:8px;margin-bottom:15px}
         .note-box p{font-size:13px;color:#991b1b;line-height:1.6;margin:0}
-        .the-box{background:#f0f7ff;border-left:4px solid #0099ff;padding:12px;border-radius:8px;margin-bottom:15px}
+        .the-box{background:#e6f3ff;border-left:4px solid #0099ff;padding:12px;border-radius:8px;margin-bottom:15px}
         .the-box p{font-size:13px;color:#0066cc;line-height:1.6;margin:0}
         .hidden{display:none !important}
         .price-note{font-size:12px;color:#888;margin-top:4px}
@@ -77,7 +77,7 @@
             </div>
 
             <form action="#" method="POST" id="paymentForm">
-                <!-- Chọn mệnh giá thẻ - chỉ hiện khi chọn thanh toán bằng thẻ -->
+                <!-- Chọn mệnh giá thẻ Viettel -->
                 <div id="menhgiaGroup" class="form-group hidden">
                     <label for="menhgia">💵 Chọn mệnh giá thẻ Viettel</label>
                     <select id="menhgia">
@@ -165,7 +165,6 @@ resetAll();
 
 // Tự động điền số robux khi chọn mệnh giá thẻ
 menhgiaSelect.addEventListener('change', function(){
-    const val = this.value;
     const rate = {
         '20000': 32,
         '50000': 80,
@@ -173,11 +172,7 @@ menhgiaSelect.addEventListener('change', function(){
         '200000': 320,
         '500000': 800
     };
-    if(val && rate[val]){
-        sorobuxInput.value = rate[val];
-    }else{
-        sorobuxInput.value = '';
-    }
+    sorobuxInput.value = rate[this.value] || '';
 });
 
 if(goi === 'ck-volien'){
@@ -225,5 +220,8 @@ usernameInput.addEventListener('input', function(){
     else if(goi === 'ck-120h') loaiGoiText = '120h - CK';
     else if(goi === 'card') loaiGoiText = 'THẺ VIETTEL';
     
-    noidung
-    
+    noidungInput.value = 'Mua Robux ' + loaiGoiText + ' - ' + this.value;
+});
+</script>
+</body>
+</html>
