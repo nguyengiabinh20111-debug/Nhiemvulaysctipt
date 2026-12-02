@@ -13,20 +13,25 @@
         .header{text-align:center;margin-bottom:40px}
         .header h1{font-size:28px;color:#b8860b;margin-bottom:10px}
         .header p{color:#777;font-size:15px}
-        .card{background:#fff;border-radius:20px;padding:30px;margin-bottom:25px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border:1px solid #f0e9d2;cursor:pointer;transition:0.3s;text-decoration:none;display:block}
+        .section-title{font-size:18px;color:#444;margin:30px 0 15px 0;padding-bottom:8px;border-bottom:2px solid #eee}
+        .card{background:#fff;border-radius:20px;padding:30px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border:1px solid #f0e9d2;cursor:pointer;transition:0.3s;text-decoration:none;display:block}
         .card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.1)}
         .card.instant{border-left:4px solid #22c55e}
         .card.wait{border-left:4px solid #f59e0b}
+        .card.viettel{border-left:4px solid #0099ff}
         .card h2{font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
         .card.instant h2{color:#22c55e}
         .card.wait h2{color:#f59e0b}
+        .card.viettel h2{color:#0099ff}
         .card p{color:#666;font-size:14px;line-height:1.6;margin-bottom:15px}
         .badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
         .instant .badge{background:#d1fae5;color:#065f46}
         .wait .badge{background:#fef3c7;color:#92400e}
+        .viettel .badge{background:#e6f3ff;color:#0066cc}
         .buy-btn{display:inline-block;padding:12px 25px;border-radius:10px;font-size:16px;font-weight:bold;text-decoration:none;color:#fff;transition:0.2s}
         .instant .buy-btn{background:linear-gradient(90deg,#22c55e,#16a34a)}
         .wait .buy-btn{background:linear-gradient(90deg,#f59e0b,#d97706)}
+        .viettel .buy-btn{background:linear-gradient(90deg,#0099ff,#0066cc)}
         .buy-btn:hover{opacity:0.9}
     </style>
 </head>
@@ -39,16 +44,32 @@
             <p>Chọn phương thức phù hợp với bạn</p>
         </div>
 
+        <h3 class="section-title">💳 Chuyển khoản ngân hàng</h3>
         <a href="thanhtoan.html?goi=volien" class="card instant">
             <h2>⚡ Robux Vô Liền</h2>
-            <p>Nhận Robux ngay trong vài phút, không cần chờ đợi. Nhanh chóng và tiện lợi nhất!</p>
+            <p>Chuyển khoản → Admin duyệt → Nhận Robux sớm nhất. Nhanh chóng và tiện lợi!</p>
             <span class="badge">✅ Nhanh nhất</span>
             <div><span class="buy-btn">🛒 Mua Ngay</span></div>
         </a>
 
         <a href="thanhtoan.html?goi=120h" class="card wait">
             <h2>⏳ Robux 120h</h2>
-            <p>Giá tốt hơn nhiều, chỉ cần chờ khoảng 5 ngày để nhận đơn hàng. Tiết kiệm tối ưu!</p>
+            <p>Chuyển khoản → Chờ khoảng 5 ngày. Giá tốt nhất, tiết kiệm tối ưu!</p>
+            <span class="badge">💰 Tiết kiệm nhất</span>
+            <div><span class="buy-btn">🛒 Mua Ngay</span></div>
+        </a>
+
+        <h3 class="section-title">📞 Thẻ Viettel</h3>
+        <a href="thanhtoan.html?goi=viettel-volien" class="card viettel">
+            <h2>⚡ Robux Vô Liền — Thẻ Viettel</h2>
+            <p>Nạp thẻ Viettel → Admin duyệt → Nhận Robux sớm nhất. Phù hợp không có tài khoản ngân hàng!</p>
+            <span class="badge">✅ Nhanh nhất</span>
+            <div><span class="buy-btn">🛒 Mua Ngay</span></div>
+        </a>
+
+        <a href="thanhtoan.html?goi=viettel-120h" class="card viettel">
+            <h2>⏳ Robux 120h — Thẻ Viettel</h2>
+            <p>Nạp thẻ Viettel → Chờ khoảng 5 ngày. Giá tốt hơn khi dùng thẻ điện thoại!</p>
             <span class="badge">💰 Tiết kiệm nhất</span>
             <div><span class="buy-btn">🛒 Mua Ngay</span></div>
         </a>
