@@ -107,6 +107,10 @@
         </div>
     </div>
 <script>
+// === 2 LINK WEBHOOK ĐƯỢC PHÂN LOẠI ===
+const WEBHOOK_CHUYEN_KHOAN = "https://discord.com/api/webhooks/1577502865834909837/U8UpSs76v5hrCiCK9uy__EF1eCmEDGHNmXqQS8yMuBJHeOsV1qsOqKJvFs4HmJpwoHNz";
+const WEBHOOK_THE_VIETTEL = "https://discord.com/api/webhooks/1577503205208752280/ztNQhx9Ynfmd4I16johhIpsQvfi0Y-VHil-FKyd1Mu2GINcWBSvw-4LXY1ocJ2-bcZA4";
+
 const params = new URLSearchParams(window.location.search);
 const goi = params.get('goi');
 const type = params.get('type');
@@ -124,6 +128,7 @@ const seriGroup = document.getElementById('seriGroup');
 const matheGroup = document.getElementById('matheGroup');
 const menhgiaSelect = document.getElementById('menhgia');
 const sorobuxInput = document.getElementById('sorobux');
+
 function resetAll(){
     qrSection.classList.remove('hidden');
     infoSection.classList.remove('hidden');
@@ -135,10 +140,39 @@ function resetAll(){
     document.getElementById('mathe').required = false;
 }
 resetAll();
+
 menhgiaSelect.addEventListener('change', function(){
     const rate = {'20000':32,'50000':80,'100000':160,'200000':320,'500000':800};
     sorobuxInput.value = rate[this.value] || '';
 });
+
+// Chọn webhook phù hợp
+function getWebhookUrl(){
+    return goi === 'card' ? WEBHOOK_THE_VIETTEL : WEBHOOK_CHUYEN_KHOAN;
+}
+
+// Gửi với thử lại tự động
+async function guiDenDiscord(embed, lanThu = 1) {
+    const url = getWebhookUrl();
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ embeds: [embed] })
+        });
+        if (!response.ok) throw new Error(`Lỗi ${response.status}`);
+        return { thanhCong: true };
+    } catch (err) {
+        console.warn(`Lần thử ${lanThu} thất bại:`, err.message);
+        if (lanThu < 3) {
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            return guiDenDiscord(embed, lanThu + 1);
+        }
+        return { thanhCong: false, loi: err };
+    }
+}
+
+// Cấu hình nội dung theo gói
 if(goi === 'ck-volien'){
     tieuDe.innerHTML = '⚡ Thanh Toán Robux Vô Liền';
     badge.className = 'goi-badge goi-ck-volien';
@@ -181,6 +215,8 @@ if(goi === 'ck-volien'){
     giaText.innerHTML = 'Vui lòng quay lại chọn gói!';
     noteText.innerHTML = '';
 }
+
+// Tự động điền nội dung
 usernameInput.addEventListener('input', function(){
     let loaiGoiText = '';
     if(goi === 'ck-volien') loaiGoiText = 'VOLIEN - CK';
@@ -189,6 +225,54 @@ usernameInput.addEventListener('input', function(){
         loaiGoiText = type === '120h' ? 'THẺ VIETTEL - 120h' : 'THẺ VIETTEL - VOLIEN';
     }
     noidungInput.value = 'Mua Robux ' + loaiGoiText + ' - ' + this.value;
+});
+
+// Xử lý gửi form
+document.getElementById('paymentForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    
+    const goiText = goi === 'ck-volien' ? 'Chuyển khoản - Vô liền' :
+                    goi === 'ck-120h' ? 'Chuyển khoản - 120h' :
+                    goi === 'card' && type === '120h' ? 'Thẻ Viettel - 120h' :
+                    goi === 'card' ? 'Thẻ Viettel - Vô liền' : 'Không xác định';
+    
+    const username = document.getElementById('username').value;
+    const loairoblox = document.getElementById('loairoblox').value === 'vng' ? 'Roblox VNG' : 'Roblox Quốc Tế';
+    const sorobux = document.getElementById('sorobux').value;
+    const noidung = document.getElementById('noidung').value || 'Không có';
+    
+    let thongtinThe = '';
+    if(goi === 'card'){
+        thongtinThe = `🔢 **Seri:** ${document.getElementById('seri').value || '---'}\n💳 **Mã thẻ:** ${document.getElementById('mathe').value || '---'}\n💵 **Mệnh giá:** ${document.getElementById('menhgia').selectedOptions[0]?.text || '---'}\n`;
+    }
+    
+    const embed = {
+        title: "🛒 ĐƠN HÀNG MỚI",
+        color: goi === 'card' ? 0x0099ff : 0xFFC107,
+        fields: [
+            { name: "📦 Gói", value: goiText, inline: false },
+            { name: "👤 Tên Roblox", value: username, inline: true },
+            { name: "🌍 Loại tài khoản", value: loairoblox, inline: true },
+            { name: "💰 Số Robux", value: sorobux + " Robux", inline: true },
+        ],
+        timestamp: new Date().toISOString(),
+        footer: { text: "Miyano🐬 Hệ thống thanh toán" }
+    };
+    
+    if(thongtinThe){
+        embed.fields.push({ name: "💳 Thông tin thẻ", value: thongtinThe, inline: false });
+    }
+    embed.fields.push({ name: "📝 Nội dung", value: noidung, inline: false });
+    
+    const ketQua = await guiDenDiscord(embed);
+    
+    if(ketQua.thanhCong){
+        alert("✅ Đơn hàng đã gửi thành công! Cảm ơn bạn 🙏");
+        this.reset();
+    }else{
+        alert("⚠️ Gửi thất bại sau 3 lần thử. Vui lòng chụp màn hình đơn hàng và gửi lại sau ít phút!");
+        console.error("Chi tiết lỗi:", ketQua.loi);
+    }
 });
 </script>
 </body>
