@@ -11,7 +11,10 @@
         .back-btn{display:inline-flex;align-items:center;color:#555;text-decoration:none;font-size:15px;margin-bottom:25px;padding:8px 12px;background:#fff;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
         .back-btn:hover{background:#f0f0f0}
         .card{background:#fff;border-radius:20px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border:1px solid #f0e9d2;margin-bottom:25px}
-        .card h2{text-align:center;color:#b8860b;margin-bottom:20px;font-size:22px}
+        .card h2{text-align:center;color:#b8860b;margin-bottom:5px;font-size:22px}
+        .goi-badge{text-align:center;margin-bottom:20px;font-size:15px;font-weight:bold;padding:8px 15px;border-radius:20px;display:inline-block;width:100%}
+        .goi-volien{background:#d1fae5;color:#065f46}
+        .goi-120h{background:#fef3c7;color:#92400e}
         .qr-box{text-align:center;margin-bottom:25px}
         .qr-img{width:280px;height:280px;border-radius:12px;border:3px solid #ffc107;object-fit:cover}
         .qr-note{text-align:center;color:#666;font-size:14px;margin-top:10px}
@@ -24,14 +27,17 @@
         .submit-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(255,193,7,0.3)}
         .info-box{background:#f0f7ff;border-left:4px solid #5865f2;padding:12px;border-radius:8px;margin-bottom:20px}
         .info-box p{font-size:13px;color:#444;line-height:1.6}
+        .gia-box{background:#fff3cd;border-left:4px solid #ffc107;padding:12px;border-radius:8px;margin-bottom:20px}
+        .gia-box p{font-size:14px;color:#856404;line-height:1.6;margin:0}
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="chonloai.html" class="back-btn">← Quay lại</a>
+        <a href="chonloai.html" class="back-btn">← Quay lại chọn gói</a>
 
         <div class="card">
-            <h2>💳 Thông Tin Thanh Toán</h2>
+            <h2 id="pageTitle">💳 Thanh Toán</h2>
+            <div id="goiBadge" class="goi-badge"></div>
             
             <div class="qr-box">
                 <img src="qrcode.png" alt="Mã QR Thanh Toán" class="qr-img">
@@ -42,6 +48,10 @@
                 <p><strong>📌 Thông tin nhận tiền:</strong><br>
                 Chủ TK: Nguyễn Gia Bình<br>
                 SĐT/ZaloPay: 0383292439</p>
+            </div>
+
+            <div id="giaBox" class="gia-box">
+                <p><strong id="giaText"></strong></p>
             </div>
 
             <form action="#" method="POST">
@@ -66,7 +76,7 @@
 
                 <div class="form-group">
                     <label for="noidung">📝 Nội dung chuyển khoản</label>
-                    <textarea id="noidung" placeholder="Ghi rõ tên + số robux...">Mua Robux - [Tên của bạn]</textarea>
+                    <textarea id="noidung" placeholder="Ghi rõ tên + số robux..."></textarea>
                 </div>
 
                 <button type="submit" class="submit-btn">✅ Xác Nhận Đã Thanh Toán</button>
@@ -74,11 +84,35 @@
         </div>
     </div>
 <script>
-// Tự động điền nội dung chuyển khoản khi gõ tên
+const params = new URLSearchParams(window.location.search);
+const goi = params.get('goi');
+
+const tieuDe = document.getElementById('pageTitle');
+const badge = document.getElementById('goiBadge');
+const giaText = document.getElementById('giaText');
 const usernameInput = document.getElementById('username');
 const noidungInput = document.getElementById('noidung');
+
+if(goi === 'volien'){
+    tieuDe.innerHTML = '⚡ Thanh Toán Robux Vô Liền';
+    badge.className = 'goi-badge goi-volien';
+    badge.innerHTML = '⚡ Gói Vô Liền — Nhận ngay trong vài phút';
+    giaText.innerHTML = '💵 Giá: 14.000đ / 40 Robux<br>⏱️ Thời gian xử lý: 5 - 30 phút';
+}else if(goi === '120h'){
+    tieuDe.innerHTML = '⏳ Thanh Toán Robux 120h';
+    badge.className = 'goi-badge goi-120h';
+    badge.innerHTML = '⏳ Gói 120h — Tiết kiệm nhất';
+    giaText.innerHTML = '💵 Giá: 10.000đ / 40 Robux<br>⏱️ Thời gian xử lý: Khoảng 5 ngày';
+}else{
+    tieuDe.innerHTML = '💳 Thanh Toán';
+    badge.style.display = 'none';
+    giaText.innerHTML = 'Vui lòng quay lại chọn gói!';
+}
+
+// Tự động điền nội dung
 usernameInput.addEventListener('input', function(){
-    noidungInput.value = 'Mua Robux - ' + this.value;
+    const loaiGoi = goi === 'volien' ? 'VOLIEN' : '120h';
+    noidungInput.value = 'Mua Robux ' + loaiGoi + ' - ' + this.value;
 });
 </script>
 </body>
