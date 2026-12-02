@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>🛒 Chọn Gói Robux | Miyano🐬</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+        body{background:#f9f6ed;min-height:100vh;padding:20px}
+        .container{max-width:420px;margin:0 auto;padding-top:40px}
+        .back-btn{display:inline-flex;align-items:center;color:#555;text-decoration:none;font-size:15px;margin-bottom:30px;padding:8px 12px;background:#fff;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05);transition:0.2s}
+        .back-btn:hover{background:#f0f0f0}
+        .back-btn span{margin-right:5px}
+        .header{text-align:center;margin-bottom:40px}
+        .header h1{font-size:28px;color:#b8860b;margin-bottom:10px}
+        .header p{color:#777;font-size:15px}
+        .card{background:#fff;border-radius:20px;padding:30px;margin-bottom:25px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border:1px solid #f0e9d2;cursor:pointer;transition:0.3s;text-decoration:none;display:block}
+        .card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+        .card.instant{border-left:4px solid #22c55e}
+        .card.wait{border-left:4px solid #f59e0b}
+        .card h2{font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+        .card.instant h2{color:#22c55e}
+        .card.wait h2{color:#f59e0b}
+        .card p{color:#666;font-size:14px;line-height:1.6;margin-bottom:15px}
+        .badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+        .instant .badge{background:#d1fae5;color:#065f46}
+        .wait .badge{background:#fef3c7;color:#92400e}
+        .buy-btn{display:inline-block;padding:12px 25px;border-radius:10px;font-size:16px;font-weight:bold;text-decoration:none;color:#fff;transition:0.2s}
+        .instant .buy-btn{background:linear-gradient(90deg,#22c55e,#16a34a)}
+        .wait .buy-btn{background:linear-gradient(90deg,#f59e0b,#d97706)}
+        .buy-btn:hover{opacity:0.9}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn"><span>←</span> Quay lại trang chủ</a>
+        
+        <div class="header">
+            <h1>🛒 Chọn Gói Robux</h1>
+            <p>Chọn phương thức phù hợp với bạn</p>
+        </div>
+
+        <a href="thanhtoan.html?loai=volien" class="card instant">
+            <h2>⚡ Robux Vô Liền</h2>
+            <p>Nhận Robux ngay trong vài phút, không cần chờ đợi. Nhanh chóng và tiện lợi nhất!</p>
+            <span class="badge">✅ Nhanh nhất</span>
+            <div><span class="buy-btn">🛒 Mua Ngay</span></div>
+        </a>
+
+        <a href="thanhtoan.html?loai=120h" class="card wait">
+            <h2>⏳ Robux 120h</h2>
+            <p>Giá tốt hơn nhiều, chỉ cần chờ khoảng 5 ngày để nhận đơn hàng. Tiết kiệm tối ưu!</p>
+            <span class="badge">💰 Tiết kiệm nhất</span>
+            <div><span class="buy-btn">🛒 Mua Ngay</span></div>
+        </a>
+    </div>
+</body>
+</html>
