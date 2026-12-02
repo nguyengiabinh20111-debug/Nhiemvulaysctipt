@@ -41,43 +41,27 @@
 <body>
     <div class="container">
         <a href="chonloai.html" class="back-btn">← Quay lại chọn gói</a>
-
         <div class="card">
             <h2 id="pageTitle">💳 Thanh Toán</h2>
             <div id="goiBadge" class="goi-badge"></div>
-            
-            <!-- QR Chuyển khoản -->
             <div id="qrSection" class="qr-box">
                 <h3 style="color:#b8860b;margin-bottom:10px">📸 Mã QR Thanh Toán</h3>
                 <img src="qr-mbbank.png" alt="Mã QR Thanh Toán" class="qr-img">
                 <p class="qr-note">💡 Mở ứng dụng ngân hàng/ZaloPay và quét mã QR trên</p>
             </div>
-
-            <!-- Thông tin chuyển khoản -->
             <div id="infoSection" class="info-box">
-                <p><strong>📌 Thông tin nhận tiền:</strong><br>
-                Chủ TK: Nguyễn Gia Bình<br>
-                SĐT/ZaloPay: 0383292439</p>
+                <p><strong>📌 Thông tin nhận tiền:</strong><br>Chủ TK: Nguyễn Gia Bình<br>SĐT/ZaloPay: 0383292439</p>
             </div>
-
-            <!-- Thông tin thẻ Viettel -->
             <div id="theSection" class="the-box hidden">
-                <p><strong>📌 Thông tin nạp thẻ Viettel:</strong><br>
-                ✅ Chọn mệnh giá → Nhập số Seri và Mã thẻ → Xác nhận<br>
-                ⏰ Admin sẽ duyệt và nạp Robux sớm nhất có thể</p>
+                <p><strong>📌 Thông tin nạp thẻ Viettel:</strong><br>✅ Chọn mệnh giá → Nhập số Seri và Mã thẻ → Xác nhận<br>⏰ Admin sẽ duyệt và nạp Robux sớm nhất có thể</p>
             </div>
-
             <div id="giaBox" class="gia-box">
                 <p><strong id="giaText"></strong></p>
             </div>
-
             <div id="noteBox" class="note-box">
-                <p><strong>⚠️ Lưu ý:</strong><br>
-                <span id="noteText"></span></p>
+                <p><strong>⚠️ Lưu ý:</strong><br><span id="noteText"></span></p>
             </div>
-
             <form action="#" method="POST" id="paymentForm">
-                <!-- Chọn mệnh giá thẻ Viettel -->
                 <div id="menhgiaGroup" class="form-group hidden">
                     <label for="menhgia">💵 Chọn mệnh giá thẻ Viettel</label>
                     <select id="menhgia">
@@ -90,23 +74,18 @@
                     </select>
                     <p class="price-note">💡 Phí bên thẻ: 20.000đ = 32 Robux</p>
                 </div>
-
-                <!-- Thông tin thẻ Viettel -->
                 <div id="seriGroup" class="form-group hidden">
                     <label for="seri">🔢 Số Seri thẻ</label>
                     <input type="text" id="seri" placeholder="Nhập số seri trên thẻ">
                 </div>
-
                 <div id="matheGroup" class="form-group hidden">
                     <label for="mathe">💳 Mã thẻ Viettel</label>
                     <input type="text" id="mathe" placeholder="Nhập số mã trên thẻ">
                 </div>
-
                 <div class="form-group">
                     <label for="username">👤 Tên Roblox gốc</label>
                     <input type="text" id="username" placeholder="Nhập tên tài khoản Roblox của bạn" required>
                 </div>
-
                 <div class="form-group">
                     <label for="loairoblox">🌍 Loại tài khoản Roblox</label>
                     <select id="loairoblox" required>
@@ -115,17 +94,14 @@
                         <option value="qt">🌐 Roblox Quốc Tế</option>
                     </select>
                 </div>
-
                 <div class="form-group">
                     <label for="sorobux">💰 Số Robux muốn nhận</label>
                     <input type="number" id="sorobux" placeholder="VD: 35, 60..." min="1" required>
                 </div>
-
                 <div class="form-group">
                     <label for="noidung">📝 Nội dung</label>
                     <textarea id="noidung" placeholder="Ghi rõ thông tin..."></textarea>
                 </div>
-
                 <button type="submit" class="submit-btn">✅ Xác Nhận Đã Thanh Toán</button>
             </form>
         </div>
@@ -133,7 +109,6 @@
 <script>
 const params = new URLSearchParams(window.location.search);
 const goi = params.get('goi');
-
 const tieuDe = document.getElementById('pageTitle');
 const badge = document.getElementById('goiBadge');
 const giaText = document.getElementById('giaText');
@@ -148,8 +123,6 @@ const seriGroup = document.getElementById('seriGroup');
 const matheGroup = document.getElementById('matheGroup');
 const menhgiaSelect = document.getElementById('menhgia');
 const sorobuxInput = document.getElementById('sorobux');
-
-// Reset hiển thị
 function resetAll(){
     qrSection.classList.remove('hidden');
     infoSection.classList.remove('hidden');
@@ -160,35 +133,23 @@ function resetAll(){
     document.getElementById('seri').required = false;
     document.getElementById('mathe').required = false;
 }
-
 resetAll();
-
-// Tự động điền số robux khi chọn mệnh giá thẻ
 menhgiaSelect.addEventListener('change', function(){
-    const rate = {
-        '20000': 32,
-        '50000': 80,
-        '100000': 160,
-        '200000': 320,
-        '500000': 800
-    };
+    const rate = {'20000':32,'50000':80,'100000':160,'200000':320,'500000':800};
     sorobuxInput.value = rate[this.value] || '';
 });
-
 if(goi === 'ck-volien'){
     tieuDe.innerHTML = '⚡ Thanh Toán Robux Vô Liền';
     badge.className = 'goi-badge goi-ck-volien';
     badge.innerHTML = '⚡ Gói Vô Liền — Chuyển khoản';
     giaText.innerHTML = '💵 Giá: 10.000đ = 35 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
     noteText.innerHTML = 'Tài khoản Roblox phải xác minh độ tuổi trên 16+ mới nhận được Robux. Nếu quá lâu vui lòng liên hệ hỗ trợ.';
-    
 }else if(goi === 'ck-120h'){
     tieuDe.innerHTML = '⏳ Thanh Toán Robux 120h';
     badge.className = 'goi-badge goi-ck-120h';
     badge.innerHTML = '⏳ Gói 120h — Chuyển khoản';
     giaText.innerHTML = '💵 Giá: 10.000đ = 60 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
     noteText.innerHTML = 'Số Robux chưa bao gồm thuế nền tảng 30% sẽ được trừ khi giao dịch thành công. Tài khoản phải xác minh 16+.';
-    
 }else if(goi === 'card'){
     resetAll();
     qrSection.classList.add('hidden');
@@ -199,22 +160,24 @@ if(goi === 'ck-volien'){
     matheGroup.classList.remove('hidden');
     document.getElementById('seri').required = true;
     document.getElementById('mathe').required = true;
-    
     tieuDe.innerHTML = '💳 Thanh Toán Bằng Thẻ Viettel';
     badge.className = 'goi-badge goi-card';
     badge.innerHTML = '📞 Thanh toán bằng Thẻ Viettel';
     giaText.innerHTML = '💵 Tỷ lệ: 20.000đ = 32 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
     noteText.innerHTML = 'Kiểm tra kỹ số Seri và Mã thẻ trước khi gửi. Thẻ sai thông tin sẽ không được xử lý. Tài khoản Roblox phải xác minh độ tuổi trên 16+.';
-    
 }else{
     tieuDe.innerHTML = '💳 Thanh Toán';
     badge.style.display = 'none';
     giaText.innerHTML = 'Vui lòng quay lại chọn gói!';
     noteText.innerHTML = '';
 }
-
-// Tự động điền nội dung
 usernameInput.addEventListener('input', function(){
     let loaiGoiText = '';
-    if(
-    
+    if(goi === 'ck-volien') loaiGoiText = 'VOLIEN - CK';
+    else if(goi === 'ck-120h') loaiGoiText = '120h - CK';
+    else if(goi === 'card') loaiGoiText = 'THẺ VIETTEL';
+    noidungInput.value = 'Mua Robux ' + loaiGoiText + ' - ' + this.value;
+});
+</script>
+</body>
+</html>
