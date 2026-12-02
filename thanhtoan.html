@@ -25,10 +25,12 @@
         textarea{min-height:100px;resize:vertical}
         .submit-btn{width:100%;padding:15px;background:linear-gradient(90deg,#ffc107,#ff9800);color:#222;font-weight:bold;font-size:17px;border:none;border-radius:12px;cursor:pointer;margin-top:10px}
         .submit-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(255,193,7,0.3)}
-        .info-box{background:#f0f7ff;border-left:4px solid #5865f2;padding:12px;border-radius:8px;margin-bottom:20px}
-        .info-box p{font-size:13px;color:#444;line-height:1.6}
-        .gia-box{background:#fff3cd;border-left:4px solid #ffc107;padding:12px;border-radius:8px;margin-bottom:20px}
+        .info-box{background:#f0f7ff;border-left:4px solid #5865f2;padding:12px;border-radius:8px;margin-bottom:15px}
+        .info-box p{font-size:13px;color:#444;line-height:1.6;margin:0}
+        .gia-box{background:#fff3cd;border-left:4px solid #ffc107;padding:12px;border-radius:8px;margin-bottom:15px}
         .gia-box p{font-size:14px;color:#856404;line-height:1.6;margin:0}
+        .note-box{background:#fef2f2;border-left:4px solid #ef4444;padding:12px;border-radius:8px;margin-bottom:15px}
+        .note-box p{font-size:13px;color:#991b1b;line-height:1.6;margin:0}
     </style>
 </head>
 <body>
@@ -40,7 +42,8 @@
             <div id="goiBadge" class="goi-badge"></div>
             
             <div class="qr-box">
-                <img src="qrcode.png" alt="Mã QR Thanh Toán" class="qr-img">
+                <h3 style="color:#b8860b;margin-bottom:10px">📸 Mã QR Thanh Toán</h3>
+                <img src="qr-mbbank.png" alt="Mã QR Thanh Toán" class="qr-img">
                 <p class="qr-note">💡 Mở ứng dụng ngân hàng/ZaloPay và quét mã QR trên</p>
             </div>
 
@@ -52,6 +55,11 @@
 
             <div id="giaBox" class="gia-box">
                 <p><strong id="giaText"></strong></p>
+            </div>
+
+            <div id="noteBox" class="note-box">
+                <p><strong>⚠️ Lưu ý:</strong><br>
+                <span id="noteText"></span></p>
             </div>
 
             <form action="#" method="POST">
@@ -90,26 +98,29 @@ const goi = params.get('goi');
 const tieuDe = document.getElementById('pageTitle');
 const badge = document.getElementById('goiBadge');
 const giaText = document.getElementById('giaText');
+const noteText = document.getElementById('noteText');
 const usernameInput = document.getElementById('username');
 const noidungInput = document.getElementById('noidung');
 
 if(goi === 'volien'){
     tieuDe.innerHTML = '⚡ Thanh Toán Robux Vô Liền';
     badge.className = 'goi-badge goi-volien';
-    badge.innerHTML = '⚡ Gói Vô Liền — Nhận ngay trong vài phút';
-    giaText.innerHTML = '💵 Giá: 14.000đ / 40 Robux<br>⏱️ Thời gian xử lý: 5 - 30 phút';
+    badge.innerHTML = '⚡ Gói Vô Liền';
+    giaText.innerHTML = '💵 Giá: 14.000đ / 40 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
+    noteText.innerHTML = 'Tài khoản Roblox phải xác minh độ tuổi trên 16+ mới nhận được Robux. Nếu quá lâu vui lòng liên hệ hỗ trợ.';
 }else if(goi === '120h'){
     tieuDe.innerHTML = '⏳ Thanh Toán Robux 120h';
     badge.className = 'goi-badge goi-120h';
-    badge.innerHTML = '⏳ Gói 120h — Tiết kiệm nhất';
-    giaText.innerHTML = '💵 Giá: 10.000đ / 40 Robux<br>⏱️ Thời gian xử lý: Khoảng 5 ngày';
+    badge.innerHTML = '⏳ Gói 120h';
+    giaText.innerHTML = '💵 Giá: 10.000đ / 40 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
+    noteText.innerHTML = 'Số Robux hiển thị chưa bao gồm thuế nền tảng 30% sẽ được trừ khi giao dịch thành công. Nếu quá lâu vui lòng liên hệ hỗ trợ.';
 }else{
     tieuDe.innerHTML = '💳 Thanh Toán';
     badge.style.display = 'none';
     giaText.innerHTML = 'Vui lòng quay lại chọn gói!';
+    noteText.innerHTML = '';
 }
 
-// Tự động điền nội dung
 usernameInput.addEventListener('input', function(){
     const loaiGoi = goi === 'volien' ? 'VOLIEN' : '120h';
     noidungInput.value = 'Mua Robux ' + loaiGoi + ' - ' + this.value;
