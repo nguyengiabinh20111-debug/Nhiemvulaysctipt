@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Thanh Toán Robux | Miyano🐬</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+        body{background:#f9f6ed;min-height:100vh;padding:20px}
+        .container{max-width:420px;margin:0 auto;padding-top:30px}
+        .back-btn{display:inline-flex;align-items:center;color:#555;text-decoration:none;font-size:15px;margin-bottom:25px;padding:8px 12px;background:#fff;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
+        .back-btn:hover{background:#f0f0f0}
+        .card{background:#fff;border-radius:20px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,0.06);border:1px solid #f0e9d2;margin-bottom:25px}
+        .card h2{text-align:center;color:#b8860b;margin-bottom:20px;font-size:22px}
+        .qr-box{text-align:center;margin-bottom:25px}
+        .qr-img{width:280px;height:280px;border-radius:12px;border:3px solid #ffc107;object-fit:cover}
+        .qr-note{text-align:center;color:#666;font-size:14px;margin-top:10px}
+        .form-group{margin-bottom:18px}
+        label{display:block;font-size:15px;color:#444;margin-bottom:8px;font-weight:600}
+        input, select, textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
+        input:focus, select:focus, textarea:focus{outline:none;border-color:#ffc107}
+        textarea{min-height:100px;resize:vertical}
+        .submit-btn{width:100%;padding:15px;background:linear-gradient(90deg,#ffc107,#ff9800);color:#222;font-weight:bold;font-size:17px;border:none;border-radius:12px;cursor:pointer;margin-top:10px}
+        .submit-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(255,193,7,0.3)}
+        .info-box{background:#f0f7ff;border-left:4px solid #5865f2;padding:12px;border-radius:8px;margin-bottom:20px}
+        .info-box p{font-size:13px;color:#444;line-height:1.6}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="chonloai.html" class="back-btn">← Quay lại</a>
+
+        <div class="card">
+            <h2>💳 Thông Tin Thanh Toán</h2>
+            
+            <div class="qr-box">
+                <img src="qrcode.png" alt="Mã QR Thanh Toán" class="qr-img">
+                <p class="qr-note">💡 Mở ứng dụng ngân hàng/ZaloPay và quét mã QR trên</p>
+            </div>
+
+            <div class="info-box">
+                <p><strong>📌 Thông tin nhận tiền:</strong><br>
+                Chủ TK: Nguyễn Gia Bình<br>
+                SĐT/ZaloPay: 0383292439</p>
+            </div>
+
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="username">👤 Tên gốc Roblox</label>
+                    <input type="text" id="username" placeholder="Nhập tên tài khoản Roblox của bạn" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loairoblox">🌍 Loại tài khoản Roblox</label>
+                    <select id="loairoblox" required>
+                        <option value="">-- Chọn loại tài khoản --</option>
+                        <option value="vng">🇻🇳 Roblox VNG</option>
+                        <option value="qt">🌐 Roblox Quốc Tế</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sorobux">💰 Số Robux muốn mua</label>
+                    <input type="number" id="sorobux" placeholder="VD: 40, 80, 120..." min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="noidung">📝 Nội dung chuyển khoản</label>
+                    <textarea id="noidung" placeholder="Ghi rõ tên + số robux...">Mua Robux - [Tên của bạn]</textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">✅ Xác Nhận Đã Thanh Toán</button>
+            </form>
+        </div>
+    </div>
+<script>
+// Tự động điền nội dung chuyển khoản khi gõ tên
+const usernameInput = document.getElementById('username');
+const noidungInput = document.getElementById('noidung');
+usernameInput.addEventListener('input', function(){
+    noidungInput.value = 'Mua Robux - ' + this.value;
+});
+</script>
+</body>
+</html>
