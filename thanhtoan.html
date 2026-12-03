@@ -66,13 +66,13 @@
                     <label for="menhgia">💵 Chọn mệnh giá thẻ Viettel</label>
                     <select id="menhgia">
                         <option value="">-- Chọn mệnh giá --</option>
-                        <option value="20000">20.000đ → 32 Robux</option>
-                        <option value="50000">50.000đ → 80 Robux</option>
-                        <option value="100000">100.000đ → 160 Robux</option>
-                        <option value="200000">200.000đ → 320 Robux</option>
-                        <option value="500000">500.000đ → 800 Robux</option>
+                        <option value="20000">20.000đ → 80 Robux</option>
+                        <option value="50000">50.000đ → 200 Robux</option>
+                        <option value="100000">100.000đ → 400 Robux</option>
+                        <option value="200000">200.000đ → 800 Robux</option>
+                        <option value="500000">500.000đ → 2000 Robux</option>
                     </select>
-                    <p class="price-note">💡 Phí bên thẻ: 20.000đ = 32 Robux</p>
+                    <p class="price-note">💡 Tỷ lệ quy đổi: 10.000đ = 40 Robux</p>
                 </div>
                 <div id="seriGroup" class="form-group hidden">
                     <label for="seri">🔢 Số Seri thẻ</label>
@@ -96,7 +96,7 @@
                 </div>
                 <div class="form-group">
                     <label for="sorobux">💰 Số Robux muốn nhận</label>
-                    <input type="number" id="sorobux" placeholder="VD: 35, 60..." min="1" required>
+                    <input type="number" id="sorobux" placeholder="VD: 40, 70..." min="1" required>
                 </div>
                 <div class="form-group">
                     <label for="noidung">📝 Nội dung</label>
@@ -142,7 +142,7 @@ function resetAll(){
 resetAll();
 
 menhgiaSelect.addEventListener('change', function(){
-    const rate = {'20000':32,'50000':80,'100000':160,'200000':320,'500000':800};
+    const rate = {'20000':80,'50000':200,'100000':400,'200000':800,'500000':2000};
     sorobuxInput.value = rate[this.value] || '';
 });
 
@@ -177,13 +177,13 @@ if(goi === 'ck-volien'){
     tieuDe.innerHTML = '⚡ Thanh Toán Robux Vô Liền';
     badge.className = 'goi-badge goi-ck-volien';
     badge.innerHTML = '⚡ Gói Vô Liền — Chuyển khoản';
-    giaText.innerHTML = '💵 Giá: 10.000đ = 35 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
+    giaText.innerHTML = '💵 Giá: 10.000đ = 40 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
     noteText.innerHTML = 'Tài khoản Roblox phải xác minh độ tuổi trên 16+ mới nhận được Robux. Nếu quá lâu vui lòng liên hệ hỗ trợ.';
 }else if(goi === 'ck-120h'){
     tieuDe.innerHTML = '⏳ Thanh Toán Robux 120h';
     badge.className = 'goi-badge goi-ck-120h';
     badge.innerHTML = '⏳ Gói 120h — Chuyển khoản';
-    giaText.innerHTML = '💵 Giá: 10.000đ = 60 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
+    giaText.innerHTML = '💵 Giá: 10.000đ = 70 Robux<br>👤 Admin sẽ duyệt đơn của bạn sớm nhất';
     noteText.innerHTML = 'Số Robux chưa bao gồm thuế nền tảng 30% sẽ được trừ khi giao dịch thành công. Tài khoản phải xác minh 16+.';
 }else if(goi === 'card'){
     resetAll();
@@ -200,13 +200,13 @@ if(goi === 'ck-volien'){
         tieuDe.innerHTML = '💳 Thanh Toán Bằng Thẻ Viettel';
         badge.className = 'goi-badge goi-card';
         badge.innerHTML = '⏳ Thẻ Viettel — 120h';
-        giaText.innerHTML = '💵 Tỷ lệ: 20.000đ = 32 Robux<br>👤 Admin sẽ duyệt đơn trong khoảng 5 ngày';
+        giaText.innerHTML = '💵 Tỷ lệ: 10.000đ = 70 Robux<br>👤 Admin sẽ duyệt đơn trong khoảng 5 ngày';
         noteText.innerHTML = 'Kiểm tra kỹ số Seri và Mã thẻ trước khi gửi. Thẻ sai thông tin sẽ không được xử lý. Số Robux chưa bao gồm thuế nền tảng 30% sẽ được trừ khi giao dịch thành công. Tài khoản Roblox phải xác minh độ tuổi trên 16+.';
     }else{
         tieuDe.innerHTML = '💳 Thanh Toán Bằng Thẻ Viettel';
         badge.className = 'goi-badge goi-card';
         badge.innerHTML = '⚡ Thẻ Viettel — Vô Liền';
-        giaText.innerHTML = '💵 Tỷ lệ: 20.000đ = 32 Robux<br>👤 Admin sẽ duyệt đơn sớm nhất';
+        giaText.innerHTML = '💵 Tỷ lệ: 10.000đ = 40 Robux<br>👤 Admin sẽ duyệt đơn sớm nhất';
         noteText.innerHTML = 'Kiểm tra kỹ số Seri và Mã thẻ trước khi gửi. Thẻ sai thông tin sẽ không được xử lý. Tài khoản Roblox phải xác minh độ tuổi trên 16+.';
     }
 }else{
@@ -276,4 +276,5 @@ document.getElementById('paymentForm').addEventListener('submit', async function
 });
 </script>
 </body>
-</html>
+    </html>
+    
