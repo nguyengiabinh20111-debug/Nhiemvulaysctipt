@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Tạo Link Script</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+        body{background:#f5f5f7;color:#333;min-height:100vh;padding:30px}
+        .box{max-width:550px;margin:0 auto;background:#fff;padding:30px;border-radius:16px;box-shadow:0 2px 15px rgba(0,0,0,0.08)}
+        h1{color:#ff4444;text-align:center;margin-bottom:25px;font-size:22px}
+        
+        .pass-wrap{position:relative;margin-bottom:8px}
+        .save-pass-label{display:flex;align-items:center;gap:8px;margin:8px 0 15px;font-size:13px;color:#666;cursor:pointer}
+        .save-pass-label input{width:auto;margin:0}
+        
+        .tab-wrap{display:flex;margin-bottom:20px;border-bottom:2px solid #eee}
+        .tab{flex:1;padding:12px;text-align:center;cursor:pointer;font-weight:bold;color:#888}
+        .tab.active{color:#ff4444;border-bottom:2px solid #ff4444}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+        
+        input, textarea{width:100%;padding:14px;margin:0 0 8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+        textarea{min-height:180px;resize:vertical;font-family:monospace;font-size:13px;line-height:1.5}
+        button{width:100%;padding:14px;background:#ff4444;color:#fff;font-weight:bold;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:10px}
+        .result{margin-top:20px;padding:20px;background:#d4edda;border-radius:10px;display:none}
+        .link-out{background:#f8f9fa;padding:12px;border-radius:8px;margin-top:10px;word-break:break-all;font-size:13px;max-height:90px;overflow-y:auto}
+        .note{margin-top:15px;color:#666;font-size:13px;text-align:center;line-height:1.6}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🔐 TẠO LINK SCRIPT</h1>
+
+        <div class="pass-wrap">
+            <input type="password" id="pass" placeholder="🔑 Mật khẩu quản lý">
+        </div>
+
+        <label class="save-pass-label">
+            <input type="checkbox" id="rememberPass">
+            💾 Lưu mật khẩu cho lần sau
+        </label>
+
+        <input type="text" id="scriptName" placeholder="📝 Tên Script (vd: ATRAS | GIABÌNH)">
+
+        <!-- Chọn cách nhập -->
+        <div class="tab-wrap">
+            <div class="tab active" onclick="switchTab(1)">📋 Dán Script</div>
+            <div class="tab" onclick="switchTab(2)">🔗 Dán Link</div>
+        </div>
+
+        <!-- Cách 1: Dán thẳng nội dung script -->
+        <div class="tab-content active" id="tab1">
+            <textarea id="scriptContent" placeholder="📝 Dán toàn bộ code/script Lua vào đây...&#10;&#10;Ví dụ:&#10;loadstring(game:HttpGet('link'))()&#10;..."></textarea>
+            <p style="font-size:12px;color:#666;margin:5px 0 15px">✅ Hệ thống sẽ tự tạo trang lấy script riêng cho bạn</p>
+        </div>
+
+        <!-- Cách 2: Dán link như cũ -->
+        <div class="tab-content" id="tab2">
+            <input type="text" id="scriptLink" placeholder="📎 Dán link script gốc / Passfy vào đây">
+        </div>
+
+        <button onclick="createLink()">✨ TẠO LINK DÙNG NGAY</button>
+
+        <div class="result" id="resultBox">
+            <strong>✅ Link tạo xong — Gửi cho mọi người thôi!</strong>
+            <div class="link-out" id="newLink"></div>
+            <button onclick="copyLink()" style="background:#2563eb">📋 Sao chép link</button>
+            <a id="openLink" target="_blank" rel="noopener" style="display:block;margin-top:12px;text-align:center;color:#2563eb;font-weight:bold">👀 Mở thử link</a>
+        </div>
+
+        <p class="note">Người mở link sẽ thấy đúng nội dung bạn đã dán</p>
+    </div>
+
+<script>
+const PASSWORD = "dobinhl12345"; // Đổi mật khẩu ở đây
+const TASK_PAGE = ""; // Để trống = link mở thẳng nội dung. Có trang nhiệm vụ thì điền "go.html"
+let useContent = true;
+
+// ✅ Tự điền mật khẩu đã lưu khi mở trang
+window.onload = function(){
+    const savedPass = localStorage.getItem('savedPassword');
+    const remember = localStorage.getItem('rememberPassword') === 'true';
+    
+    if(remember && savedPass){
+        document.getElementById('pass').value = savedPass;
+        document.getElementById('rememberPass').checked = true;
+    }
+};
+
+function switchTab(n){
+    useContent = (n === 1);
+    document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active', i+1===n));
+    document.querySelectorAll('.tab-content').forEach((t,i)=>t.classList.toggle('active', i+1===n));
+}
+
+async function createLink(){
+    const pass = document.getElementById('pass').value;
+    const rememberCheck = document.getElementById('rememberPass').checked;
+    
+    // ✅ Lưu/xóa mật khẩu theo lựa chọn
+    if(rememberCheck){
+        localStorage.setItem('savedPassword', pass);
+        localStorage.setItem('rememberPassword', 'true');
+    }else{
+        localStorage.removeItem('savedPassword');
+        localStorage.setItem('rememberPassword', 'false');
+    }
+    
+    if(pass !== PASSWORD) return alert("❌ Sai mật khẩu!");
+    
+    const name = document.getElementById('scriptName').value.trim();
+    if(!name) return alert("❌ Nhập Tên Script!");
+
+    const content = document.getElementById(useContent ? 'scriptContent' : 'scriptLink').value.trim();
+    if(!content) return alert(useContent ? "❌ Dán nội dung Script vào!" : "❌ Dán link Script vào!");
+
+    // Nội dung nằm sau dấu # nên máy chủ không giới hạn độ dài hay làm hỏng ký tự
+    const [key, data] = await packText(content);
+    let link = new URL("getscript.html", location.href).href + "#" + new URLSearchParams({name, [key]: data});
+    if(TASK_PAGE) link = new URL(TASK_PAGE, location.href).href + "?name=" + encodeURIComponent(name) + "&link=" + encodeURIComponent(link);
+
+    document.getElementById('newLink').textContent = link;
+    document.getElementById('openLink').href = link;
+    document.getElementById('resultBox').style.display = "block";
+    if(!location.protocol.startsWith("http")) alert("⚠️ Bạn đang mở file trên máy. Đưa 2 file lên hosting thì link mới gửi cho người khác được.");
+}
+
+// Nén (nếu trình duyệt hỗ trợ) rồi mã hoá an toàn cho URL
+async function packText(text){
+    let bytes = new TextEncoder().encode(text), key = "t";
+    if(window.CompressionStream){
+        const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
+        bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+        key = "z";
+    }
+    let bin = "";
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return [key, btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")];
+}
+
+function copyLink(){
+    const link = document.getElementById('newLink').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject())
+        .then(()=>alert("✅ Đã sao chép! Gửi đi thôi!"))
+        .catch(()=>prompt("Sao chép link ở đây:", link));
+}
+</script>
+</body>
+</html>
